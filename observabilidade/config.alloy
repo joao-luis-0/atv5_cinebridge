@@ -1,0 +1,29 @@
+discovery.docker "cinebridge" {
+  host = "unix:///var/run/docker.sock"
+  filter {
+    name = "label"
+    values = ["cinebridge.observavel=true"]
+  }
+}
+discovery.relabel "logs" {
+  targets = discovery.docker.cinebridge.targets
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex = "/(.*)"
+    target_label = "container"
+  }
+  rule {
+    source_labels = ["__meta_docker_container_label_cinebridge_servico"]
+    target_label = "service"
+  }
+}
+loki.source.docker "cinebridge" {
+  host = "unix:///var/run/docker.sock"
+  targets = discovery.relabel.logs.output
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
