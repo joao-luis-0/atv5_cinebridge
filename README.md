@@ -1,6 +1,4 @@
-# Cinebridge — Atividade V
-
-Sistema distribuído para recomendação e composição de equipes, com comunicação assíncrona, governança e observabilidade.
+# Cinebridge — Atividade 5
 
 ## Tecnologias
 
